@@ -3,10 +3,15 @@ import random
 alphabet = ["A", "B", "C", "D", "E", "F", "G","H", "I", "J", "K", "L", "M", "N","O", "P", "Q", "R", "S", "T", "U","V", "W", "X", "Y", "Z","a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u","v", "w", "x", "y", "z" ,"1", "2", "3", "4", "5", "6", "7", "8", "9","!", "@", "#", "$", "%", "^", "&", "*","-", "_", "+", "=", "/", "|", "?","<", ">", "[", "]", "{", "}", "~", "`",":", ";", "'", '"', ",", "."]
 def password_generator():
     password = ""
-    numcharacter = int(input("How many characters do you want (choose more than 12)? "))
-    while numcharacter < 12:
-        print("Choose at least 12 characters!")
-        numcharacter = int(input("How many characters do you want? "))
+    while True:
+        try:
+            numcharacter = int(input("How many characters do you want (choose more than 12)? "))
+            if (numcharacter < 12):
+                continue
+            else:
+                break
+        except ValueError:
+            print("Input a number 12 or larger")
     password += random.choice(alphabet[:26])
     password += random.choice(alphabet[26:52])
     password += random.choice(alphabet[52:61])
